@@ -1,7 +1,20 @@
-var express = require('express');
-var router = express.Router();
-const ctrlMain = require('../controllers/main');
+const express = require("express");
+const router = express.Router();
 
-/* GET home page. */
-router.get('/', ctrlMain.index);
+const tripsController = require("../controllers/trips");
+const authController = require("../controllers/authentication");
+
+router.route("/register").post(authController.register);
+router.route("/login").post(authController.login);
+
+router
+  .route("/trips")
+  .get(tripsController.tripsList)
+  .post(authenticateJWT, tripsController.tripsAddTrip);
+
+router
+  .route("/trips/:tripCode")
+  .get(tripsController.tripsFindByCode)
+  .put(authenticateJWT, tripsController.tripsUpdateTrip);
+
 module.exports = router;
